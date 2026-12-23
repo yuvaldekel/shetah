@@ -157,7 +157,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--hot)}
 .editor[data-tab=view] .panel{display:none}
 .editor:has(.grid)[data-tab=edit] .panel{display:none}
 .editor[data-tab=edit] .grid{display:grid;gap:12px;padding:16px 14px 60px}
-.grid-title{font-weight:700}.field{display:grid;grid-template-columns:6.5em 1fr;gap:8px;align-items:center}.order button{width:42px;height:44px}
+.grid-title{font-weight:700}.cell-field{display:grid;grid-template-columns:6.5em 1fr;gap:8px;align-items:center}.order button{width:42px;height:44px}
 }
 @media(max-width:480px){.hero-in{grid-template-columns:1fr 112px}.emblem b{font-size:14px}.emblem b::before,.emblem b::after{display:none}.emblem b{justify-content:center}.cta .btn{padding:0 16px}.mine{grid-template-columns:repeat(2,1fr);gap:16px}.thumb{height:130px;padding:8px 8px 0}.mine-do{flex-wrap:wrap}.mine-do time{flex-basis:100%}.start ul{grid-template-columns:1fr 1fr}}
 

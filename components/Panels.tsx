@@ -79,7 +79,7 @@ export function PhoneGrid({ doc, change }: { doc: TableDoc; change: Change<Table
             del={doc.rows.length > 1 ? () => change((d) => ({ ...d, rows: d.rows.filter((x) => x.id !== r.id) })) : undefined} /></div>
           {doc.cols.map((c) => c.type === "check"
             ? <Check key={c.id} label={c.name} on={!!r.cells[c.id]} set={(v) => change((d) => setCell(d, r.id, c.id, v ? "1" : ""))} />
-            : <label className="field" key={c.id}><span>{c.name}</span><textarea rows={1} value={r.cells[c.id] ?? ""} onChange={(e) => change((d) => setCell(d, r.id, c.id, e.target.value), r.id + c.id)} /></label>)}
+            : <label className="cell-field" key={c.id}><span>{c.name}</span><textarea rows={1} value={r.cells[c.id] ?? ""} onChange={(e) => change((d) => setCell(d, r.id, c.id, e.target.value), r.id + c.id)} /></label>)}
         </div>
       ))}
       <button className="add" onClick={() => change((d) => ({ ...d, rows: [...d.rows, emptyRow()] }))}>הוספת שורה</button>
