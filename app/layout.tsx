@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import "@fontsource-variable/heebo";
 import "./globals.css";
+import { AppProvider } from "@/components/App";
 import { Toasts } from "@/components/Toasts";
+import { whoami } from "@/lib/server/auth";
+import { teamMode } from "@/lib/server/db";
 
 export const metadata: Metadata = {
   title: "שבוע שטח · פלוגה ד׳",
@@ -10,6 +14,8 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#27331f" };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="he" dir="rtl"><body>{children}<Toasts /></body></html>;
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  await connection();
+  const who = await whoami();
+  return <html lang="he" dir="rtl"><body><AppProvider value={{ team: teamMode, ...who }}>{children}<Toasts /></AppProvider></body></html>;
 }
