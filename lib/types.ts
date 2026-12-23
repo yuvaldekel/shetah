@@ -31,7 +31,7 @@ export function pageSize(d: Doc) {
 }
 
 /* Shared links and backup files come from outside, so every field is rebuilt rather than trusted. */
-const str = (v: unknown, max = 5000) => (typeof v === "string" ? v.replaceAll("\0", "").slice(0, max) : "");
+const str = (v: unknown, max = 5000) => (typeof v === "string" ? v.slice(0, max) : "");
 const num = (v: unknown, lo: number, hi: number, def: number) =>
   typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def;
 const pick = <T extends string>(v: unknown, all: readonly T[], def: T) => (all.includes(v as T) ? (v as T) : def);
